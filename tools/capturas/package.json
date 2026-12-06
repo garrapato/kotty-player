@@ -1,0 +1,14 @@
+{
+  "name": "kotty-player-capturas",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Regenera las capturas del manual de usuario (docs/manual/img) con Playwright.",
+  "scripts": {
+    "capturas": "node capturas.mjs",
+    "instalar-navegador": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

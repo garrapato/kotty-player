@@ -1,0 +1,10 @@
+# Solo entra al build lo que necesita scripts/build_bundle.py.
+*
+!scripts/build_bundle.py
+!index.html
+!kotty-player.js
+!*.js
+!icons/
+!CHANGELOG.md
+!DEPLOY.md
+!deploy/nginx/site.conf

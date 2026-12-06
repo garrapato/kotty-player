@@ -1,0 +1,6 @@
+dist/
+tools/capturas/node_modules/
+
+# Configuración local de docker compose (ver .env.example y DEPLOY.md)
+.env
+docker-compose.override.yml

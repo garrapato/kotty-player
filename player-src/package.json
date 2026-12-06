@@ -1,0 +1,18 @@
+{
+  "name": "kotty-player",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Componente <kotty-player> escrito desde cero en Svelte 5.",
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "svelte": "^5.57.3",
+    "vite": "^6.4.5"
+  }
+}

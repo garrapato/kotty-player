@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <!-- Radio server of this deployment; build_bundle.py fills it from RADIO_API. Empty: the default. -->
+  <meta name="kotty-radio-api" content="">
+  <title>Kotty Player</title>
+  <link rel="icon" href="./icons/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="icon" href="./icons/favicon-32.png?v=4" sizes="32x32">
+  <link rel="icon" href="./icons/favicon-16.png?v=4" sizes="16x16">
+  <link rel="apple-touch-icon" href="./icons/favicon-180.png?v=4" sizes="180x180">
+  <style>
+    * { box-sizing: border-box; }
+    html { overflow-x: clip; }
+    body { margin: 0; background: #171717; color: #eee; font: 16px/1.5 system-ui, sans-serif; }
+    h1 { margin: 0 0 8px; font-size: 26px; } a { color: #9fdfb6; }
+    label { display: block; margin-top: 16px; }
+    input, select { display: block; width: 100%; margin: 6px 0 12px; padding: 12px; background: #171717; color: #fff; border: 1px solid #777; border-radius: 8px; font: inherit; }
+    button { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px; margin: 4px 4px 4px 0; cursor: pointer; background: #1ed760; color: #092512; }
+    button:disabled, select:disabled { opacity: .5; cursor: default; } code { overflow-wrap: anywhere; }
+    #status { min-height: 48px; } #status[data-error] { color: #ffb7ae; }
+    #device { color: #bbb; font-size: 14px; }
+    #player { position: relative; isolation: isolate; z-index: 0; display: flex; justify-content: center; align-items: center; min-height: 100svh; padding: 80px 24px 40px; overflow: auto; }
+    .connection-hint { max-width: 280px; text-align: center; color: #aaa; }
+    [hidden] { display: none !important; }
+    .page-toolbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: flex-end; padding: 16px; pointer-events: none;
+      padding-top: max(16px, env(safe-area-inset-top, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .settings-toggle { position: relative; flex: none; pointer-events: auto; display: grid; place-items: center;
+      width: 48px; height: 48px; margin: 0; padding: 10px; color: #eee; background: #2d2d2d;
+      border: 1px solid #555; border-radius: 50%; box-shadow: 0 4px 16px #0005; }
+    .settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: #1ed760; border-color: #1ed760; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #9fdfb6; outline-offset: 4px; }
+    .connection-panel { position: fixed; inset: auto; top: 76px; right: 16px;
+      max-height: calc(100vh - 108px); top: calc(max(16px, env(safe-area-inset-top)) + 60px);
+      right: max(16px, env(safe-area-inset-right)); width: min(440px, calc(100vw - 32px));
+      max-height: calc(100dvh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      margin: 0; padding: 22px; color: #eee; background: #242424; border: 1px solid #555;
+      border-radius: 16px; box-shadow: 0 16px 48px #0008; overflow: auto; overscroll-behavior: contain;
+      font-size: 15px; line-height: 1.6; }
+    .connection-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .connection-header h2 { margin: 0; font-size: 18px; }
+    .panel-close { margin: 0; }
+    /* Icon buttons: the name is the tooltip (title) and the accessible label. */
+    /* A field with its action button beside it. */
+    .field-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 12px; }
+    .field-row > input, .field-row > select { flex: 1; min-width: 0; margin: 0; }
+    .field-row > button { flex: none; margin: 0; }
+    .icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; vertical-align: middle; }
+    .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-button.secondary { background: #2d2d2d; color: #eee; border: 1px solid #555; }
+    .icon-button.secondary:not(:disabled):hover { color: #1ed760; border-color: #1ed760; }
+    .icon-button.danger:not(:disabled):hover { color: #ffb7ae; border-color: #ffb7ae; }
+    .icon-button.plain { width: 36px; height: 36px; background: transparent; color: #ccc; }
+    .icon-button.plain:hover { color: #fff; background: #333; }
+    .panel-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid #555; margin: 14px 0 18px; }
+    .panel-tabs button { background: transparent; color: #9fdfb6; border-radius: 0;
+      border-bottom: 2px solid transparent; margin: 0 0 -1px; padding: 10px 12px; color: #bbb; white-space: nowrap; }
+    .panel-tabs button[aria-selected="true"] { color: #9fdfb6; border-bottom-color: #1ed760; }
+    /* The tab row clips what sticks out (overflow-x), so the focus ring goes inside the tab. */
+    .panel-tabs button:focus-visible { outline-offset: -4px; }
+    .sort-option { margin: 18px 0; }
+    .settings-note { color: #bbb; }
+    #settings-status, #radio-status { min-height: 48px; color: #9fdfb6; }
+    #radio-status[data-error] { color: #ffb7ae; }
+    .connection-panel h3 { font-size: 15px; margin: 20px 0 6px; }
+    .connection-panel p { margin: 8px 0; }
+    .connection-panel ol { padding-left: 22px; }
+    @media (max-width: 480px) { .connection-panel { padding: 18px; } }
+    /* Phones: the iPod sits at the top, filling the width with a 12px margin;
+       the gear moves to the bottom right (16px + 48px button + 8px gap below
+       the Kotty Player) and the panel opens above it. The Kotty Player is never taller than
+       the space left. */
+    @media (max-width: 480px) {
+      .page-toolbar { top: auto; bottom: 0; padding-top: 16px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+      .connection-panel { top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 60px); }
+      #player { align-items: flex-start;
+        padding: max(12px, env(safe-area-inset-top, 0px)) 12px calc(max(16px, env(safe-area-inset-bottom, 0px)) + 56px); }
+      #player kotty-player { --player-width: min(calc(100vw - 24px),
+        calc((100svh - max(12px, env(safe-area-inset-top, 0px)) - 56px - max(16px, env(safe-area-inset-bottom, 0px))) * 844 / 1393)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-toolbar" aria-label="Panel del Kotty Player">
+  <button class="settings-toggle" id="connection-toggle" type="button" popovertarget="connection-panel"
+    aria-label="Panel del Kotty Player" aria-controls="connection-panel" aria-expanded="false" title="Ajustes del Kotty Player">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9.5 3h5l.6 2.4 1.9 1.1 2.4-.7 2.5 4.3-1.8 1.7v2.2l1.8 1.7-2.5 4.3-2.4-.7-1.9 1.1-.6 2.4h-5l-.6-2.4L7 19.3l-2.4.7-2.5-4.3 1.8-1.7v-2.2L2.1 10l2.5-4.3 2.4.7 1.9-1.1z" transform="translate(0 -1) scale(1 .96)"/>
+      <circle cx="12" cy="11.5" r="3.2"/>
+    </svg>
+  </button>
+  </header>
+  <aside class="connection-panel" id="connection-panel" popover="manual" aria-labelledby="connection-heading">
+    <header class="connection-header">
+      <h2 id="connection-heading">Kotty Player</h2>
+      <button class="panel-close icon-button plain" type="button" popovertarget="connection-panel" popovertargetaction="hide" aria-label="Cerrar panel del Kotty Player" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="panel-tabs" role="tablist" aria-label="Panel del Kotty Player">
+      <button id="player-tab" type="button" role="tab" aria-selected="true" aria-controls="player-content">Kotty Player</button>
+      <button id="radio-tab" type="button" role="tab" aria-selected="false" aria-controls="radio-content" tabindex="-1">Radio</button>
+      <button id="spotify-tab" type="button" role="tab" aria-selected="false" aria-controls="spotify-content" tabindex="-1">Spotify</button>
+      <button id="apple-music-tab" type="button" role="tab" aria-selected="false" aria-controls="apple-music-content" tabindex="-1">Apple Music</button>
+    </div>
+    <section id="player-content" role="tabpanel" aria-labelledby="player-tab">
+      <h3>Aspecto</h3>
+      <div class="sort-option">
+        <label for="player-skin">Estilo del Kotty Player</label>
+        <select id="player-skin">
+          <option value="photo">Realista (fotografía)</option><option value="drawn">Sintético (dibujado)</option>
+        </select>
+      </div>
+      <div class="sort-option">
+        <label for="player-case">Color de la carcasa</label>
+        <select id="player-case" aria-describedby="player-case-note">
+          <option value="white">Blanco</option><option value="red">Rojo</option><option value="blue">Azul</option><option value="orange">Naranja</option><option value="yellow">Amarillo</option><option value="green">Verde</option><option value="steel">Gris acero</option>
+        </select>
+        <p class="settings-note" id="player-case-note">Solo en el estilo sintético.</p>
+      </div>
+      <h3>Orden de los menús de Spotify</h3>
+      <p>Elige el orden de cada menú de tu biblioteca de Spotify en el Kotty Player. El orden de la radio está en la pestaña <strong>Radio</strong>.</p>
+      <div class="sort-option">
+        <label for="sort-playlists">Playlists</label>
+        <select id="sort-playlists" data-sort="playlists">
+          <option value="original">Orden original</option><option value="alphabetical">Alfabético (A–Z)</option>
+        </select>
+      </div>
+      <div class="sort-option">
+        <label for="sort-artists">Artistas · Artists</label>
+        <select id="sort-artists" data-sort="artists">
+          <option value="original">Orden original</option><option value="alphabetical">Alfabético (A–Z)</option>
+        </select>
+      </div>
+      <div class="sort-option">
+        <label for="sort-songs">Canciones · Songs</label>
+        <select id="sort-songs" data-sort="songs">
+          <option value="original">Orden original</option><option value="alphabetical">Alfabético (A–Z)</option>
+        </select>
+      </div>
+      <p class="settings-note">Los cambios se aplican al instante y se guardan en este navegador. Canciones ordena Songs y las pistas de cada playlist y artista, incluidos los podcasts. Orden original restaura cada listado.</p>
+      <p class="settings-note">La ordenación cambia los listados del Kotty Player. Spotify conserva su orden de reproducción en las playlists y la cola actual no se reinicia.</p>
+      <p id="settings-status" role="status" aria-live="polite"></p>
+      <h3>Acerca de</h3>
+      <p><strong>Kotty Player</strong>, creado por <a href="https://github.com/Garrapato" target="_blank" rel="noopener">Garrapato</a>.</p>
+      <p>Un reproductor para escuchar fuera de la caja de resonancia: tú recorres tu biblioteca y la radio del mundo, sin un algoritmo que elija por ti. <a href="https://github.com/garrapato/kotty-player#manifiesto-escuchar-fuera-de-la-caja-de-resonancia" target="_blank" rel="noopener">Lee el manifiesto</a>.</p>
+      <p class="settings-note">Créditos: emisoras de <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a>; fuente ChicagoFLF (dominio público); un homenaje al Apple //e. iPod es una marca de Apple Inc. y Spotify es una marca de Spotify AB; este proyecto no está afiliado a ninguna de las dos.</p>
+      <p class="settings-note" id="about-version">Código en <a href="https://github.com/garrapato/kotty-player" target="_blank" rel="noopener">GitHub</a>.</p>
+    </section>
+    <section id="radio-content" role="tabpanel" aria-labelledby="radio-tab" hidden>
+      <p>La radio por internet (Kotty Player › <strong>Radio</strong>) funciona sin cuenta. Estos ajustes se aplican a todas sus listas: géneros, países, idiomas, artistas y emisoras.</p>
+      <div class="sort-option">
+        <label for="radio-limit">Máximo de elementos por lista</label>
+        <select id="radio-limit" data-radio="limit">
+          <option value="25">25</option><option value="50">50</option><option value="100">100</option>
+        </select>
+      </div>
+      <div class="sort-option">
+        <label for="radio-order">Orden</label>
+        <select id="radio-order" data-radio="order" aria-describedby="radio-order-note">
+          <option value="original">Como viene (más populares primero)</option><option value="alphabetical">Alfabético (A–Z)</option>
+        </select>
+        <p class="settings-note" id="radio-order-note">El alfabético ordena los más populares que caben en la lista. Shuffle Stations siempre sale al azar.</p>
+      </div>
+      <p class="settings-note"><strong>Artists</strong> muestra emisoras parecidas a cada artista (su género, país y época), no emisoras que pongan solo a ese artista. Cada artista llega como máximo a 20 emisoras.</p>
+      <p class="settings-note">Las emisoras vienen de <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a>, un directorio libre y abierto que mantiene su comunidad. ¡Gracias!</p>
+      <p id="radio-status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="spotify-content" role="tabpanel" aria-labelledby="spotify-tab" hidden>
+    <p>Conecta tu cuenta Premium y prueba una de tus playlists en el Kotty Player.</p>
+    <form id="login">
+      <label for="client-id">Client ID de Spotify</label>
+      <div class="field-row">
+        <input id="client-id" name="client-id" autocomplete="off" spellcheck="false" required pattern="[a-fA-F0-9]{32}" placeholder="32 caracteres · no uses el Client Secret">
+        <button id="connect" class="icon-button" type="submit" aria-label="Conectar Spotify" title="Conectar Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></button>
+      </div>
+    </form>
+    <div id="session" hidden>
+      <button id="load" class="icon-button" disabled aria-label="Actualizar mis playlists" title="Actualizar mis playlists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      <progress id="progress" hidden aria-label="Carga de playlists"></progress>
+      <button id="activate" class="icon-button" disabled aria-label="Activar audio" title="Activar audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      <button id="disconnect" class="icon-button secondary danger" aria-label="Desconectar" title="Desconectar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+      <p id="device"></p>
+      <div id="output" hidden>
+        <label for="play-on">Reproducir en</label>
+        <div class="field-row">
+          <select id="play-on" aria-describedby="play-on-note"></select>
+          <button id="find-devices" class="icon-button secondary" type="button" aria-label="Buscar dispositivos" title="Buscar dispositivos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        </div>
+        <p class="settings-note" id="play-on-note">Tus dispositivos con Spotify abierto (móvil, computadora, Echo…). El Kotty Player los controla igual que este navegador.</p>
+      </div>
+      <a id="spotify-link" hidden target="_blank" rel="noopener noreferrer">Abrir playlist en Spotify</a>
+    </div>
+    <p id="status" role="status" aria-live="polite">Introduce tu Client ID para conectar Spotify.</p>
+
+      <h3>Conectar Spotify</h3>
+      <ol>
+        <li>Necesitas una cuenta Spotify Premium y una <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">aplicación de Spotify</a>.</li>
+        <li>En sus ajustes, registra esta URL de retorno: <code id="redirect"></code></li>
+        <li>Introduce el Client ID en la página y pulsa el enchufe (<strong>Conectar Spotify</strong>). No uses el Client Secret.</li>
+        <li>Acepta el acceso en Spotify. Tus listas se cargarán automáticamente.</li>
+      </ol>
+      <h3>Usar el Kotty Player</h3>
+      <p>Abre <strong>Playlists</strong> para elegir una lista. Usa la rueda para navegar y el botón central para seleccionar. Menu regresa; Play/Pause y las flechas controlan la reproducción.</p>
+      <p>En iPhone, pulsa la bocina (<strong>Activar audio</strong>) si el navegador lo bloquea. Las flechas (<strong>Actualizar mis playlists</strong>) vuelven a consultar tu biblioteca. Si dejas el puntero sobre un botón, aparece su nombre.</p>
+      <h3>Tu biblioteca</h3>
+      <p>Se incluyen tus playlists propias, canciones y episodios de podcast. Las listas guardadas de otros usuarios no se incluyen.</p>
+      <p><strong>Tus Me Gusta</strong> requiere permiso para leer la biblioteca. Si no aparece, desconecta y vuelve a conectar para autorizarlo. Se divide en bloques de 100 canciones cuando hace falta.</p>
+      <p>Los podcasts aparecen en Playlists y Songs; en Artists se agrupan por programa. Se omiten archivos locales y contenido no disponible.</p>
+      <p>Las playlists se cargan completas. Para reproducción continua de listas largas, entra desde <strong>Playlists</strong>; Songs y Artists permiten elegir cualquier pista, pero su reproducción automática usa un bloque de hasta 100 elementos.</p>
+      <h3>Sesión y reproducción</h3>
+      <p>La sesión y el catálogo se guardan solo en esta pestaña. La puerta de salida (<strong>Desconectar</strong>) los elimina aquí; puedes revocar el permiso desde tu cuenta de Spotify.</p>
+      <p>Si aparece “La reproducción cambió fuera de esta playlist”, selecciona una canción en el Kotty Player para volver a sincronizarlo.</p>
+    </section>
+    <section id="apple-music-content" role="tabpanel" aria-labelledby="apple-music-tab" hidden>
+      <h3>Próximamente</h3>
+      <p>La conexión con Apple Music llegará en una próxima versión.</p>
+    </section>
+  </aside>
+  <main id="player" aria-label="Kotty Player"><p class="connection-hint">Abre el engrane › <strong>Spotify</strong> para conectar tu cuenta.</p></main>
+  <script type="module" src="./spotify.js?v=radio-1"></script>
+</body>
+</html>

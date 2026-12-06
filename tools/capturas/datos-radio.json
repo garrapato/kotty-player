@@ -1,0 +1,62 @@
+{
+  "stats": { "stations": 67095, "countries": 234, "languages": 628, "tags": 12130 },
+  "tags": [
+    { "name": "pop", "stations": 5281 },
+    { "name": "rock", "stations": 3102 },
+    { "name": "news", "stations": 2850 },
+    { "name": "classical", "stations": 1420 },
+    { "name": "jazz", "stations": 1210 },
+    { "name": "dance", "stations": 1180 },
+    { "name": "salsa", "stations": 640 },
+    { "name": "ambient", "stations": 410 },
+    { "name": "rock en español", "stations": 380 },
+    { "name": "cumbia", "stations": 350 },
+    { "name": "lofi", "stations": 220 },
+    { "name": "bossa nova", "stations": 140 }
+  ],
+  "countries": [
+    { "name": "United States", "code": "US", "stations": 6200 },
+    { "name": "Germany", "code": "DE", "stations": 3900 },
+    { "name": "Mexico", "code": "MX", "stations": 1500 },
+    { "name": "Spain", "code": "ES", "stations": 1400 },
+    { "name": "France", "code": "FR", "stations": 1300 },
+    { "name": "Argentina", "code": "AR", "stations": 1100 },
+    { "name": "Brazil", "code": "BR", "stations": 1050 },
+    { "name": "Chile", "code": "CL", "stations": 600 },
+    { "name": "Colombia", "code": "CO", "stations": 580 },
+    { "name": "Japan", "code": "JP", "stations": 320 }
+  ],
+  "languages": [
+    { "name": "english", "code": "en", "stations": 9800 },
+    { "name": "spanish", "code": "es", "stations": 5200 },
+    { "name": "german", "code": "de", "stations": 3400 },
+    { "name": "french", "code": "fr", "stations": 1600 },
+    { "name": "portuguese", "code": "pt", "stations": 1300 },
+    { "name": "italian", "code": "it", "stations": 900 },
+    { "name": "japanese", "code": "ja", "stations": 300 }
+  ],
+  "artists": [
+    { "name": "Soda Stereo", "country": "AR", "genres": ["rock en español", "rock"], "decade": "80s" },
+    { "name": "Gustavo Cerati", "country": "AR", "genres": ["rock en español", "rock"], "decade": "90s" },
+    { "name": "Charly García", "country": "AR", "genres": ["rock argentino", "rock en español"], "decade": "80s" },
+    { "name": "Los Fabulosos Cadillacs", "country": "AR", "genres": ["ska", "rock en español"], "decade": "90s" },
+    { "name": "Café Tacvba", "country": "MX", "genres": ["rock en español", "alternative"], "decade": "90s" },
+    { "name": "Maná", "country": "MX", "genres": ["rock en español", "pop"], "decade": "90s" },
+    { "name": "Shakira", "country": "CO", "genres": ["pop", "latin pop"], "decade": "2000s" },
+    { "name": "Juan Luis Guerra", "country": "DO", "genres": ["merengue", "bachata"], "decade": "90s" },
+    { "name": "Miles Davis", "country": "US", "genres": ["jazz"], "decade": "50s" },
+    { "name": "Daft Punk", "country": "FR", "genres": ["electronic", "house"], "decade": "2000s" }
+  ],
+  "stations": [
+    { "id": "00000000-0000-4000-8000-000000000001", "name": "Radio Andes Rock", "country": "Argentina", "countryCode": "AR", "tags": ["rock en español", "rock"] },
+    { "name": "Clásicos del 80", "country": "Mexico", "countryCode": "MX", "tags": ["80s", "pop"] },
+    { "name": "Jazz Nocturno", "country": "France", "countryCode": "FR", "tags": ["jazz"] },
+    { "name": "Onda Tropical", "country": "Colombia", "countryCode": "CO", "tags": ["salsa", "cumbia"] },
+    { "name": "Lofi Estudio", "country": "Chile", "countryCode": "CL", "tags": ["lofi", "chillout"] },
+    { "name": "Bossa & Café", "country": "Brazil", "countryCode": "BR", "tags": ["bossa nova"] },
+    { "name": "Sinfonía FM", "country": "Spain", "countryCode": "ES", "tags": ["classical"] },
+    { "name": "Pulso Dance", "country": "Germany", "countryCode": "DE", "tags": ["dance", "electronic"] },
+    { "name": "Ruta 66 Radio", "country": "United States", "countryCode": "US", "tags": ["rock", "classic rock"] },
+    { "name": "Ambiente Zen", "country": "Japan", "countryCode": "JP", "tags": ["ambient"] }
+  ]
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><title>Prueba simulada del adaptador Spotify</title>
+<body><p>Simulación local: no conecta a Spotify ni reproduce audio.</p><button id="sort">Ordenar playlists A–Z</button><main></main>
+<script type="module">
+import '../kotty-player.js';
+import { sortCatalog } from '../sort-settings.js';
+import { toCatalog, playbackAdapter } from '../spotify-player.js';
+import { mergeCatalogs } from '../spotify-library.js';
+const listeners = new Map();
+let paused = true, activeUri = 'spotify:episode:test';
+const state = () => ({ track_window: { current_track: { uri: activeUri } },
+  position: 2000, duration: 180000, paused, shuffle: false, repeat_mode: 0 });
+const emit = () => listeners.get('player_state_changed')?.(state());
+const player = { addListener: (name, fn) => listeners.set(name, fn), removeListener: name => listeners.delete(name),
+  resume: async () => { paused = false; emit(); }, pause: async () => { paused = true; emit(); },
+  seek: async () => {}, nextTrack: async () => {}, previousTrack: async () => {}, setVolume: async () => {} };
+const adapter = playbackAdapter(player, 'test', async (path, options) => {
+  if (path.startsWith('me/player/play')) {
+    const body = JSON.parse(options.body);
+    activeUri = body.offset.uri || body.uris[body.offset.position];
+    paused = false;
+  }
+  emit();
+}, () => {});
+const catalog = toCatalog({ id: 'test', name: 'Zeta playlist de prueba' }, [{ item: {
+  type: 'episode', id: 'test', uri: 'spotify:episode:test', name: 'Episodio de prueba Spotify',
+  show: { id: 'show', name: 'Podcast de prueba', publisher: 'Editor de prueba' }, duration_ms: 180000,
+} }, { item: {
+  type: 'track', id: 'second', uri: 'spotify:track:second', name: 'Segunda canción de prueba',
+  artists: [{ id: 'artist', name: 'Artista de prueba' }], album: { name: 'Álbum de prueba' }, duration_ms: 180000,
+} }]);
+const library = mergeCatalogs([catalog, { ...catalog, playlists: [{ ...catalog.playlists[0], id: 'second', name: 'Alfa playlist de prueba' }] }]);
+adapter.setCatalog(library);
+const kotty = document.createElement('kotty-player');
+kotty.catalog = library;
+kotty.playback = adapter;
+document.querySelector('main').append(kotty);
+document.getElementById('sort').addEventListener('click', () => {
+  kotty.catalog = sortCatalog(library, { playlists: true });
+});
+window.kotty = kotty;
+window.addEventListener('pagehide', () => adapter.dispose());
+</script></body></html>

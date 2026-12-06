@@ -1,0 +1,219 @@
+{
+ "songs": [
+  {
+   "id": "s1",
+   "name": "Café de las Siete",
+   "artistName": "Marina Costa",
+   "artistIds": [
+    "a2"
+   ],
+   "albumName": "Mañanas Lentas",
+   "durationInMillis": 204000
+  },
+  {
+   "id": "s2",
+   "name": "Radio Pirata",
+   "artistName": "Los Satélites de Papel",
+   "artistIds": [
+    "a1"
+   ],
+   "albumName": "Antenas",
+   "durationInMillis": 187000
+  },
+  {
+   "id": "s3",
+   "name": "Ciudad de Neón",
+   "artistName": "Kiko y la Marea",
+   "artistIds": [
+    "a6"
+   ],
+   "albumName": "Luces Bajas",
+   "durationInMillis": 221000
+  },
+  {
+   "id": "s4",
+   "name": "Viento del Sur",
+   "artistName": "Trío Bruma",
+   "artistIds": [
+    "a5"
+   ],
+   "albumName": "Bruma",
+   "durationInMillis": 198000
+  },
+  {
+   "id": "s5",
+   "name": "Mapa sin Norte",
+   "artistName": "Diego Arrecife",
+   "artistIds": [
+    "a4"
+   ],
+   "albumName": "Arrecife",
+   "durationInMillis": 243000
+  },
+  {
+   "id": "s6",
+   "name": "Bolero Espacial",
+   "artistName": "Orquesta Nube Nueve",
+   "artistIds": [
+    "a3"
+   ],
+   "albumName": "Nube Nueve",
+   "durationInMillis": 256000
+  },
+  {
+   "id": "s7",
+   "name": "Domingo en Bici",
+   "artistName": "Marina Costa",
+   "artistIds": [
+    "a2"
+   ],
+   "albumName": "Mañanas Lentas",
+   "durationInMillis": 176000
+  },
+  {
+   "id": "s8",
+   "name": "Señal Lejana",
+   "artistName": "Los Satélites de Papel",
+   "artistIds": [
+    "a1"
+   ],
+   "albumName": "Antenas",
+   "durationInMillis": 212000
+  },
+  {
+   "id": "s9",
+   "name": "Marea Alta",
+   "artistName": "Kiko y la Marea",
+   "artistIds": [
+    "a6"
+   ],
+   "albumName": "Luces Bajas",
+   "durationInMillis": 195000
+  },
+  {
+   "id": "s10",
+   "name": "Faro Apagado",
+   "artistName": "Diego Arrecife",
+   "artistIds": [
+    "a4"
+   ],
+   "albumName": "Arrecife",
+   "durationInMillis": 230000
+  },
+  {
+   "id": "s11",
+   "name": "Niebla en Abril",
+   "artistName": "Trío Bruma",
+   "artistIds": [
+    "a5"
+   ],
+   "albumName": "Bruma",
+   "durationInMillis": 208000
+  },
+  {
+   "id": "s12",
+   "name": "Swing de Medianoche",
+   "artistName": "Orquesta Nube Nueve",
+   "artistIds": [
+    "a3"
+   ],
+   "albumName": "Nube Nueve",
+   "durationInMillis": 189000
+  }
+ ],
+ "artists": [
+  {
+   "id": "a1",
+   "name": "Los Satélites de Papel",
+   "songIds": [
+    "s2",
+    "s8"
+   ]
+  },
+  {
+   "id": "a2",
+   "name": "Marina Costa",
+   "songIds": [
+    "s1",
+    "s7"
+   ]
+  },
+  {
+   "id": "a3",
+   "name": "Orquesta Nube Nueve",
+   "songIds": [
+    "s6",
+    "s12"
+   ]
+  },
+  {
+   "id": "a4",
+   "name": "Diego Arrecife",
+   "songIds": [
+    "s5",
+    "s10"
+   ]
+  },
+  {
+   "id": "a5",
+   "name": "Trío Bruma",
+   "songIds": [
+    "s4",
+    "s11"
+   ]
+  },
+  {
+   "id": "a6",
+   "name": "Kiko y la Marea",
+   "songIds": [
+    "s3",
+    "s9"
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "id": "p1",
+   "name": "Para el Camino",
+   "songIds": [
+    "s2",
+    "s9",
+    "s3",
+    "s5",
+    "s7",
+    "s12",
+    "s10",
+    "s1"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Domingo Tranquilo",
+   "songIds": [
+    "s1",
+    "s4",
+    "s7",
+    "s11"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Descubrimientos",
+   "songIds": [
+    "s6",
+    "s8",
+    "s12",
+    "s3",
+    "s10"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Noche de Jazz",
+   "songIds": [
+    "s6",
+    "s12"
+   ]
+  }
+ ]
+}
