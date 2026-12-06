@@ -1,4 +1,4 @@
-// Internet radio for the iPod: client of the radio-browser-mcp web API
+// Internet radio for the iPod: client of the kotty-radio-mcp web API
 // (music.kotty.ai) and the data of the iPod's Radio menu.
 //
 // The iPod asks for a list when it opens it (event player-radio-open); this

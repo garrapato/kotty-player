@@ -1,12 +1,12 @@
 # Desplegar Kotty Player
 
-Kotty Player es un sitio **estático**: HTML, módulos ES e íconos, sin servidor de aplicación ni base de datos. Spotify se habla desde el navegador; la radio viene de un servidor [radio-browser-mcp](https://github.com/garrapato/radio-browser-mcp).
+Kotty Player es un sitio **estático**: HTML, módulos ES e íconos, sin servidor de aplicación ni base de datos. Spotify se habla desde el navegador; la radio viene de un servidor [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp).
 
 La instancia pública está en **https://player.kotty.ai**. Para probar en tu equipo basta `python3 server.py` (ver el [README](README.md#probarlo-en-tu-equipo)).
 
 ```text
 navegador ──HTTPS──▶ tu proxy (nginx, Caddy…) ──▶ contenedor kotty-player:8080 (página)
-navegador ──HTTPS──▶ servidor de radio: /api/v1/… y /listen/…  (radio-browser-mcp)
+navegador ──HTTPS──▶ servidor de radio: /api/v1/… y /listen/…  (kotty-radio-mcp)
 ```
 
 ## 1. Contenedor
@@ -54,7 +54,7 @@ El sitio solo atiende `GET` y `HEAD`. La raíz `/` es la app (`index.html`).
 
 La página usa por defecto `https://music.kotty.ai`, que solo acepta las peticiones de los orígenes que tiene autorizados. En otro dominio necesitas **tu propio servidor de radio**:
 
-1. Despliega [radio-browser-mcp](https://github.com/garrapato/radio-browser-mcp) con su API web (`WEB_API=true`) y tu dominio en `WEB_ALLOWED_ORIGINS` (por ejemplo, `https://player.example.com`). Su documentación de despliegue explica el proxy de `/api/` y `/listen/`.
+1. Despliega [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp) con su API web (`WEB_API=true`) y tu dominio en `WEB_ALLOWED_ORIGINS` (por ejemplo, `https://player.example.com`). Su documentación de despliegue explica el proxy de `/api/` y `/listen/`.
 2. Pon su dirección en `RADIO_API` y reconstruye la imagen (`docker compose up -d --build`).
 
 Sin servidor de radio, la app funciona igual con Spotify; el menú Radio muestra *No Connection*.

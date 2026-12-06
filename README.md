@@ -116,7 +116,7 @@ Se consulta `/me/tracks` con el permiso `user-library-read`. Para concederlo, re
 
 El menú principal del Kotty Player de `index.html` tiene **Radio**: Genres, Countries, Languages, Top Stations y Shuffle Stations, con emisoras de [radio-browser.info](https://www.radio-browser.info). Funciona sin conectar Spotify.
 
-Los datos y el audio vienen de un servidor [radio-browser-mcp](https://github.com/garrapato/radio-browser-mcp) con su API web activada; por defecto, `https://music.kotty.ai` (otro servidor se configura con `RADIO_API` al desplegar, ver [DEPLOY.md](DEPLOY.md#3-radio)):
+Los datos y el audio vienen de un servidor [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp) con su API web activada; por defecto, `https://music.kotty.ai` (otro servidor se configura con `RADIO_API` al desplegar, ver [DEPLOY.md](DEPLOY.md#3-radio)):
 
 - `GET /api/v1/tags|countries|languages|artists|stations` para los menús, que se cargan al abrirlos.
 - `GET /api/v1/recommend?artist=` para las emisoras de un artista de *Artists*: emisoras parecidas (género, país y época), como máximo 20.
@@ -130,7 +130,7 @@ El servidor debe aceptar el origen de la página (`WEB_ALLOWED_ORIGINS`). Para d
 localStorage.setItem('kotty-player.radio.api', 'http://127.0.0.1:8787'); // vacío o eliminado: el servidor del despliegue
 ```
 
-y arranca radio-browser-mcp con `WEB_API=true WEB_ALLOWED_ORIGINS=http://127.0.0.1:8080`.
+y arranca kotty-radio-mcp con `WEB_API=true WEB_ALLOWED_ORIGINS=http://127.0.0.1:8080`.
 
 La pestaña **Radio** del panel tiene dos ajustes para todas las listas de la radio: **máximo de elementos** (25, 50 o 100) y **orden** (como viene, es decir, los más populares primero, o A–Z). El A–Z ordena los más populares que caben; Shuffle Stations no se ordena. Cambiar el orden o bajar el máximo no hace peticiones; subirlo recarga en segundo plano las listas de emisoras que estaban llenas. Se guardan en `localStorage` (`kotty-player.radio.settings.v1`).
 
@@ -236,7 +236,7 @@ El componente añade estilos dentro de su shadow DOM para navegadores que soport
 
 ## Créditos
 
-- [radio-browser.info](https://www.radio-browser.info): directorio comunitario, libre y abierto, de emisoras de radio por internet. Toda la Radio del reproductor sale de sus datos, a través de [radio-browser-mcp](https://github.com/garrapato/radio-browser-mcp).
+- [radio-browser.info](https://www.radio-browser.info): directorio comunitario, libre y abierto, de emisoras de radio por internet. Toda la Radio del reproductor sale de sus datos, a través de [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp).
 - ChicagoFLF: fuente de dominio público de Robin Casady.
 - iPod es una marca de Apple Inc. y Spotify es una marca de Spotify AB; este proyecto no está afiliado a ninguna de las dos.
 

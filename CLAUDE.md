@@ -10,7 +10,7 @@ nada, lee:
 
 Reglas:
 - `kotty-player.js` es compilado: no lo edites a mano. El código fuente está en `player-src/` (Svelte 5).
-- La radio (`radio.js`, `radio-player.js`) consume la API web de radio-browser-mcp. Si cambias ese
+- La radio (`radio.js`, `radio-player.js`) consume la API web de kotty-radio-mcp. Si cambias ese
   contrato, revisa también ese repo.
 - Código propio desde cero: no reintroduzcas código, catálogos, audio, imágenes ni fuentes de Apple.
   Las capturas usan datos inventados (`tools/capturas/datos-*.json`).

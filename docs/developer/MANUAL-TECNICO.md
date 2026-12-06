@@ -508,7 +508,7 @@ sequenceDiagram
 
 La radio funciona sin cuenta de Spotify: el Kotty Player se monta al cargar la página, con un catálogo vacío y el adaptador combinado. Al cargar la biblioteca de Spotify solo cambia `kotty.catalog`; el elemento ya no se recrea.
 
-**Servidor.** Un [radio-browser-mcp](https://github.com/garrapato/radio-browser-mcp) con su API web (`WEB_API=true`), que debe aceptar el origen de la página en `WEB_ALLOWED_ORIGINS`. `radioApiBase()` elige, en este orden: `localStorage['kotty-player.radio.api']` (un navegador, para desarrollo), `<meta name="kotty-radio-api">` de `index.html` (lo escribe `build_bundle.py` desde `RADIO_API` al desplegar) y, si no hay ninguno, `https://music.kotty.ai`.
+**Servidor.** Un [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp) con su API web (`WEB_API=true`), que debe aceptar el origen de la página en `WEB_ALLOWED_ORIGINS`. `radioApiBase()` elige, en este orden: `localStorage['kotty-player.radio.api']` (un navegador, para desarrollo), `<meta name="kotty-radio-api">` de `index.html` (lo escribe `build_bundle.py` desde `RADIO_API` al desplegar) y, si no hay ninguno, `https://music.kotty.ai`.
 
 | Uso | Petición |
 |---|---|

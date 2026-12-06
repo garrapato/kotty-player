@@ -9,7 +9,7 @@
 - En iOS, donde la página no puede cambiar el volumen, la rueda muestra un aviso.
 
 **Radio por internet**
-- Emisoras de [radio-browser.info](https://www.radio-browser.info) a través de [radio-browser-mcp](https://github.com/garrapato/radio-browser-mcp): por género, país, idioma y artista, las más escuchadas y al azar. Funciona sin cuenta.
+- Emisoras de [radio-browser.info](https://www.radio-browser.info) a través de [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp): por género, país, idioma y artista, las más escuchadas y al azar. Funciona sin cuenta.
 - Now Playing muestra la emisora, la canción en curso y **Live**; **Buffering…** mientras conecta o si la señal se corta.
 - Tamaño y orden de las listas en el panel. El servidor de radio se configura al desplegar (`RADIO_API`).
 
