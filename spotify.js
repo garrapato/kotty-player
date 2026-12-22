@@ -60,7 +60,9 @@ function ensurePlayer() {
   kotty.catalog = EMPTY_CATALOG;
   kotty.playback = playback;
   kotty.radio = radioMenu.state;
-  $('player').replaceChildren(kotty);
+  // The hint goes; the GitHub link stays on the iPod's case (index.html).
+  $('player-hint').replaceWith(kotty);
+  $('repo-link').hidden = false;
   showVersion();
   // About shows the size of the radio directory; without the radio server it just leaves them out.
   radioApi.stats().then(stats => { kotty.radioStats = stats; }, () => {});

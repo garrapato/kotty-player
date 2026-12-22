@@ -24,6 +24,15 @@
     #device { color: #bbb; font-size: 14px; }
     #player { position: relative; isolation: isolate; z-index: 0; display: flex; justify-content: center; align-items: center; min-height: 100svh; padding: 80px 24px 40px; overflow: auto; }
     .connection-hint { max-width: 280px; text-align: center; color: #aaa; }
+    /* The iPod and its GitHub link: the link sits on the case, bottom right, and
+       scales with the player (percentages of the stage, which is the iPod's box). */
+    .player-stage { position: relative; }
+    .repo-link { position: absolute; right: 7%; bottom: 3%; display: grid; place-items: center;
+      width: 9%; aspect-ratio: 1; border-radius: 50%;
+      /* Translucent black takes the tone of any case colour, like an engraving. */
+      color: rgb(0 0 0 / .38); filter: drop-shadow(0 1px 0 rgb(255 255 255 / .35)); }
+    .repo-link:hover { color: rgb(0 0 0 / .6); }
+    .repo-link svg { width: 100%; height: 100%; fill: currentColor; }
     [hidden] { display: none !important; }
     .page-toolbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
       display: flex; justify-content: flex-end; padding: 16px; pointer-events: none;
@@ -220,7 +229,15 @@
       <p>La conexión con Apple Music llegará en una próxima versión.</p>
     </section>
   </aside>
-  <main id="player" aria-label="Kotty Player"><p class="connection-hint">Abre el engrane › <strong>Spotify</strong> para conectar tu cuenta.</p></main>
-  <script type="module" src="./spotify.js?v=radio-1"></script>
+  <main id="player" aria-label="Kotty Player">
+    <div class="player-stage" id="player-stage">
+      <p class="connection-hint" id="player-hint">Abre el engrane › <strong>Spotify</strong> para conectar tu cuenta.</p>
+      <a class="repo-link" id="repo-link" hidden href="https://github.com/garrapato/kotty-player" target="_blank" rel="noopener"
+        aria-label="Código del Kotty Player en GitHub" title="Código del Kotty Player en GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </main>
+  <script type="module" src="./spotify.js?v=github-1"></script>
 </body>
 </html>
