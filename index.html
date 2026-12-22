@@ -13,12 +13,26 @@
   <link rel="apple-touch-icon" href="./icons/favicon-180.png?v=4" sizes="180x180">
   <style>
     * { box-sizing: border-box; }
+    /* Accent of the page: the iPod's case colour (connection-panel.js sets
+       data-accent on <html>; the realistic style counts as white). The values
+       are the drawn cases' --plastic in player-src/src/components/Player.svelte.
+       Dark ink on the accent and a light tint for text on the dark panel keep
+       every colour readable. */
+    :root { --accent: #e6e6e6; }
+    :root[data-accent="red"]    { --accent: #d0545b; }
+    :root[data-accent="blue"]   { --accent: #4f86c6; }
+    :root[data-accent="orange"] { --accent: #f07d32; }
+    :root[data-accent="yellow"] { --accent: #f5c518; }
+    :root[data-accent="green"]  { --accent: #5bae6e; }
+    :root[data-accent="steel"]  { --accent: #71797e; }
+    :root { --accent-ink: color-mix(in srgb, var(--accent), black 90%);
+      --accent-text: color-mix(in srgb, var(--accent), white 45%); }
     html { overflow-x: clip; }
     body { margin: 0; background: #171717; color: #eee; font: 16px/1.5 system-ui, sans-serif; }
-    h1 { margin: 0 0 8px; font-size: 26px; } a { color: #9fdfb6; }
+    h1 { margin: 0 0 8px; font-size: 26px; } a { color: var(--accent-text); }
     label { display: block; margin-top: 16px; }
     input, select { display: block; width: 100%; margin: 6px 0 12px; padding: 12px; background: #171717; color: #fff; border: 1px solid #777; border-radius: 8px; font: inherit; }
-    button { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px; margin: 4px 4px 4px 0; cursor: pointer; background: #1ed760; color: #092512; }
+    button { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px; margin: 4px 4px 4px 0; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
     button:disabled, select:disabled { opacity: .5; cursor: default; } code { overflow-wrap: anywhere; }
     #status { min-height: 48px; } #status[data-error] { color: #ffb7ae; }
     #device { color: #bbb; font-size: 14px; }
@@ -41,8 +55,8 @@
     .settings-toggle { position: relative; flex: none; pointer-events: auto; display: grid; place-items: center;
       width: 48px; height: 48px; margin: 0; padding: 10px; color: #eee; background: #2d2d2d;
       border: 1px solid #555; border-radius: 50%; box-shadow: 0 4px 16px #0005; }
-    .settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: #1ed760; border-color: #1ed760; }
-    button:focus-visible, a:focus-visible { outline: 2px solid #9fdfb6; outline-offset: 4px; }
+    .settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
     .connection-panel { position: fixed; inset: auto; top: 76px; right: 16px;
       max-height: calc(100vh - 108px); top: calc(max(16px, env(safe-area-inset-top)) + 60px);
       right: max(16px, env(safe-area-inset-right)); width: min(440px, calc(100vw - 32px));
@@ -61,19 +75,19 @@
     .icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; vertical-align: middle; }
     .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .icon-button.secondary { background: #2d2d2d; color: #eee; border: 1px solid #555; }
-    .icon-button.secondary:not(:disabled):hover { color: #1ed760; border-color: #1ed760; }
+    .icon-button.secondary:not(:disabled):hover { color: var(--accent); border-color: var(--accent); }
     .icon-button.danger:not(:disabled):hover { color: #ffb7ae; border-color: #ffb7ae; }
     .icon-button.plain { width: 36px; height: 36px; background: transparent; color: #ccc; }
     .icon-button.plain:hover { color: #fff; background: #333; }
     .panel-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid #555; margin: 14px 0 18px; }
-    .panel-tabs button { background: transparent; color: #9fdfb6; border-radius: 0;
+    .panel-tabs button { background: transparent; border-radius: 0;
       border-bottom: 2px solid transparent; margin: 0 0 -1px; padding: 10px 12px; color: #bbb; white-space: nowrap; }
-    .panel-tabs button[aria-selected="true"] { color: #9fdfb6; border-bottom-color: #1ed760; }
+    .panel-tabs button[aria-selected="true"] { color: var(--accent-text); border-bottom-color: var(--accent); }
     /* The tab row clips what sticks out (overflow-x), so the focus ring goes inside the tab. */
     .panel-tabs button:focus-visible { outline-offset: -4px; }
     .sort-option { margin: 18px 0; }
     .settings-note { color: #bbb; }
-    #settings-status, #radio-status { min-height: 48px; color: #9fdfb6; }
+    #settings-status, #radio-status { min-height: 48px; color: var(--accent-text); }
     #radio-status[data-error] { color: #ffb7ae; }
     .connection-panel h3 { font-size: 15px; margin: 20px 0 6px; }
     .connection-panel p { margin: 8px 0; }
@@ -238,6 +252,6 @@
       </a>
     </div>
   </main>
-  <script type="module" src="./spotify.js?v=github-1"></script>
+  <script type="module" src="./spotify.js?v=accent-1"></script>
 </body>
 </html>

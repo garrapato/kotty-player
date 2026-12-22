@@ -62,8 +62,13 @@ function readLook(name) {
 export const readSkin = () => readLook('skin');
 export const readCaseColor = () => readLook('caseColor');
 const lookControls = { skin: document.getElementById('player-skin'), caseColor: document.getElementById('player-case') };
-// The case color only shows on the drawn style.
-const syncCaseControl = () => { lookControls.caseColor.disabled = lookControls.skin.value !== 'drawn'; };
+// The case color only shows on the drawn style. The page takes the same colour
+// as its accent (index.html, data-accent); the realistic iPod is white.
+const syncCaseControl = () => {
+  const drawn = lookControls.skin.value === 'drawn';
+  lookControls.caseColor.disabled = !drawn;
+  document.documentElement.dataset.accent = drawn ? lookControls.caseColor.value : 'white';
+};
 const report = (message, saved) => {
   document.getElementById('settings-status').textContent = message + (saved
     ? ' Preferencias guardadas en este navegador.'

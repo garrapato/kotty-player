@@ -8,6 +8,7 @@
 - *Settings*: Shuffle, Repeat, Backlight, Clicker, Play On, Style, Color, Sort Order, Reset y About (autor, emisoras, países e idiomas de la radio, y versión desplegada).
 - En iOS, donde la página no puede cambiar el volumen, la rueda muestra un aviso.
 - Ícono de GitHub en la esquina inferior derecha de la carcasa: abre el repositorio del proyecto.
+- La página toma el color de la carcasa: botones, pestaña seleccionada, enlaces y engrane (gris claro con el estilo realista).
 
 **Radio por internet**
 - Emisoras de [radio-browser.info](https://www.radio-browser.info) a través de [kotty-radio-mcp](https://github.com/garrapato/kotty-radio-mcp): por género, país, idioma y artista, las más escuchadas y al azar. Funciona sin cuenta.

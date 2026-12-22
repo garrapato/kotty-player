@@ -1,6 +1,6 @@
 // First: move preferences saved under the old iPod keys (see storage-migration.js).
 import './storage-migration.js';
-import { readSkin, readCaseColor, showPanel } from './connection-panel.js?v=outside-track-1';
+import { readSkin, readCaseColor, showPanel } from './connection-panel.js?v=accent-1';
 import './kotty-player.js?v=radio-1';
 import { readSortSettings, sortCatalog } from './sort-settings.js?v=sort-order-1';
 import { authorize, finishAuthorization, accessToken, api, pages, clientId, signedIn, hasScope, forget, redirectUri } from './spotify-auth.js?v=outside-track-1';
